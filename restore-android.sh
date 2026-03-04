@@ -18,24 +18,25 @@ echo "      Done."
 
 # 3. Restore dotfiles
 echo "[2/4] Applying dotfiles..."
-cp ~/.bashrc ~ 2>/dev/null
-cp ~/.gitconfig ~ 2>/dev/null
 mkdir -p ~/.termux
-cp ~/.termux/termux.properties ~/.termux/ 2>/dev/null
 termux-reload-settings 2>/dev/null
 echo "      Done."
 
 # 4. Clone the home repo and run its restore script
 echo "[3/4] Running home repo restore (installs packages + clones repos)..."
 if [ ! -d ~/home ]; then
-  git clone https://github.com/Turbo-the-tech-dev/home.git ~/home
+  git clone --depth 1 https://github.com/Turbo-the-tech-dev/home.git ~/home
 fi
 cd ~/home && bash restore.sh
 cd ~/ANDROID
 
 # 5. Install Firebase CLI
 echo "[4/4] Installing Firebase CLI..."
-npm install -g firebase-tools 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools"
+if ! command -v firebase &> /dev/null; then
+  npm install -g firebase-tools 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools"
+else
+  echo "      Firebase already installed, skipping."
+fi
 
 echo ""
 echo "=== Restore complete ==="
