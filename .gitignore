@@ -1,0 +1,31 @@
+# Backup tarballs (create fresh ones manually)
+*.tar.gz
+*.tar
+
+# Random download directories
+Download/
+"Files by Google/"
+
+# Obsidian config (keep notes elsewhere)
+_.obsidian/
+
+# AI agent configs
+.jules/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
