@@ -33,7 +33,9 @@ cd ~/ANDROID
 # 5. Install Firebase CLI
 echo "[4/4] Installing Firebase CLI..."
 if ! command -v firebase &> /dev/null; then
-  npm install -g firebase-tools 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools"
+  # Optimized npm install: flags like --no-audit, --no-fund, and --quiet reduce network overhead,
+  # metadata processing, and CPU usage, which is critical in the resource-constrained Termux environment.
+  npm install -g firebase-tools --no-audit --no-fund --quiet --no-progress --omit=optional 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools"
 else
   echo "      Firebase already installed, skipping."
 fi
