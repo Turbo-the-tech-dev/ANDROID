@@ -25,7 +25,8 @@ echo "      Done."
 # 4. Clone the home repo and run its restore script
 echo "[3/4] Running home repo restore (installs packages + clones repos)..."
 if [ ! -d ~/home ]; then
-  git clone --depth 1 https://github.com/Turbo-the-tech-dev/home.git ~/home
+  # Optimized shallow clone: --single-branch and --no-tags minimize metadata overhead
+  git clone --depth 1 --single-branch --no-tags https://github.com/Turbo-the-tech-dev/home.git ~/home
 fi
 cd ~/home && bash restore.sh
 cd ~/ANDROID
@@ -33,7 +34,8 @@ cd ~/ANDROID
 # 5. Install Firebase CLI
 echo "[4/4] Installing Firebase CLI..."
 if ! command -v firebase &> /dev/null; then
-  npm install -g firebase-tools 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools"
+  # Optimized npm install: --no-audit, --no-fund, and --no-progress reduce network/CPU overhead
+  npm install -g firebase-tools --no-audit --no-fund --no-progress 2>/dev/null && echo "      Firebase installed." || echo "      Firebase install failed — run: npm install -g firebase-tools --no-audit --no-fund --no-progress"
 else
   echo "      Firebase already installed, skipping."
 fi
